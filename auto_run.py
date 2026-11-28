@@ -1,8 +1,8 @@
 import pexpect
 import sys
 
-# Bot ko start karein
-child = pexpect.spawn('python', ['app.py'])
+# Yahan python3 use kiya gaya hai
+child = pexpect.spawn('python3', ['app.py'])
 child.logfile = sys.stdout.buffer  # Railway logs mein output dikhane ke liye
 
 try:
@@ -14,7 +14,7 @@ try:
     child.expect('Matches per squad \(1–10000\):')
     child.sendline('999') # Yahan 999 ki jagah aap apna number daal sakte hain
 
-    # 3. Ab bot apne aap matches khelna shuru kar dega
+    # 3. Ab bot ko chalne dein
     child.interact()
 
 except pexpect.TIMEOUT:
