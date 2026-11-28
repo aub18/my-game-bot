@@ -1,23 +1,22 @@
 import pexpect
 import sys
 
-# Yahan python3 use kiya gaya hai
+# python3 use kiya hai
 child = pexpect.spawn('python3', ['app.py'])
-child.logfile = sys.stdout.buffer  # Railway logs mein output dikhane ke liye
+child.logfile = sys.stdout.buffer 
 
 try:
-    # 1. Pehla sawal: Select Menu
+    # 1. Menu check
     child.expect('Select:')
-    child.sendline('3') # "3" matlab Start BR RANK matches
+    child.sendline('3') 
     
-    # 2. Dusra sawal: Kitne matches khelne hain?
-    child.expect('Matches per squad \(1–10000\):')
-    child.sendline('999') # Yahan 999 ki jagah aap apna number daal sakte hain
+    # 2. Matches check (r lagaya hai warning hatane ke liye)
+    child.expect(r'Matches per squad \(1–10000\):')
+    child.sendline('999') 
 
-    # 3. Ab bot ko chalne dein
     child.interact()
 
 except pexpect.TIMEOUT:
-    print("Bot ne input maangne mein bahut time liya.")
+    print("Error: Bot ne exact message print nahi kiya jo hum dhoond rahe the.")
 except pexpect.EOF:
-    print("Bot band ho gaya.")
+    print("Error: Bot ka process band ho gaya.")
